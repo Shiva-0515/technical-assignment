@@ -1,22 +1,20 @@
-
-// TextNode.js
-import { useState, useMemo,useEffect,useRef } from "react";
-import {Position } from "reactflow";
+//TextNode.js
+import { useState, useMemo, useEffect, useRef } from "react";
+import {  Position, useUpdateNodeInternals } from "reactflow";
 import BaseNode from "./BaseNode";
 
 export const TextNode = ({ id, data }) => {
   const [currText, setCurrText] = useState(data?.text || "{{input}}");
   const textareaRef = useRef(null);
+  const updateNodeInternals = useUpdateNodeInternals();
 
-  // Auto-resize textarea on text change
-   useEffect(() => {
+  useEffect(() => {
     if (textareaRef.current) {
-      textareaRef.current.style.height = "auto"; // reset height
-      textareaRef.current.style.height = textareaRef.current.scrollHeight + "px"; // grow with content
+      textareaRef.current.style.height = "auto";
+      textareaRef.current.style.height = textareaRef.current.scrollHeight + "px";
     }
   }, [currText]);
 
-  // Extract variables in {{variable}} format
   const variables = useMemo(() => {
     const regex = /{{\s*([\w]+)\s*}}/g;
     const found = new Set();
@@ -31,29 +29,31 @@ export const TextNode = ({ id, data }) => {
     setCurrText(e.target.value);
   };
 
-  const Handles = [
+  useEffect(() => {
+    updateNodeInternals(id);
+  }, [variables, id, updateNodeInternals]);
+
+  const handles = [
     ...variables.map((v, idx) => ({
       id: v,
       type: "target",
       position: Position.Left,
-      top: `${20 + idx * 20}px`,
-      color: "#000",
+      top: `${50 + idx * 25}px`,
     })),
     {
       id: "output",
       type: "source",
       position: Position.Right,
       top: "50%",
-      color: "#000",
     },
   ];
+
   return (
-    <BaseNode id={id} data={data} label="Text" color="#C9DBDD" handles={Handles}>
-      {/* Text input */}
+    <BaseNode id={id} data={data} label="Text" color="#C9DBDD" handles={handles}>
       <label className="block text-sm mb-3 w-full">
         <span className="text-gray-600 font-semibold">Text:</span>
-        </label>
-        <textarea
+      </label>
+      <textarea
           ref={textareaRef}
           type="text"
           value={currText}
@@ -62,27 +62,6 @@ export const TextNode = ({ id, data }) => {
           row = {1}
           wrap = "soft"
         />
-
-      {/* Variable handles */}
-      {/* <div className="space-y-1">
-        {variables.map((variable, idx) => (
-          <Handle
-            key={variable}
-            type="target"
-            position={Position.Left}
-            id={`${id}-${variable}`}
-            style={{ top: 40 + idx * 20 }} // space handles vertically
-          />
-        ))}
-      </div> */}
-
-      {/* Output handle */}
-      {/* <Handle
-        type="source"
-        position={Position.Right}
-        id={`${id}-output`}
-        style={{ top: "50%" }}
-      /> */}
     </BaseNode>
   );
 };

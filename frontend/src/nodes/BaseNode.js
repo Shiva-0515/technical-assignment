@@ -18,30 +18,30 @@ const BaseNode = ({ data,children, label, color , handles = []}) => {
       <div>{children}</div>
       
       {/* Dynamic Handles */}
-      {handles.map((h, index) => (
+      {handles.length > 0 && handles.map((h, index) => (
         <Handle
-          key={index}
+          key={h.id || `${label}-handle-${index}`}
+          id={h.id || `${label}-handle-${index}`}
           type={h.type || "source"}
           position={h.position || Position.Right}
           style={{
-              position: "absolute",          // IMPORTANT
-              width: h.size || 10,
-              height: h.size || 10,
-              borderRadius: "50%",
-              background: h.color || "#555",
-              // Offsets:
-              top: h.top || (h.position === Position.Left || h.position === Position.Right ? `${h.top}` : undefined),
-              transform: h.position === Position.Left || h.position === Position.Right
-                ? "translateY(-50%)"
-                : undefined,
-                left: h.position === Position.Left ? (h.offset || -8) : undefined,   // outside left
-                right: h.position === Position.Right ? (h.offset || -8) : undefined, // outside right
-              ...h.style,
-            }}
-          id={h.id || `${label}-handle-${index}`}
+            position: "absolute",
+            width: h.size || 10,
+            height: h.size || 10,
+            borderRadius: "50%",
+            background: "#fff" || h.color,
+            border: "2px solid #555",
+            top: h.top,
+            zIndex: 100, // Important
+            transform: h.position === Position.Left || h.position === Position.Right
+              ? "translateY(-50%)"
+              : undefined,
+            left: h.position === Position.Left ? (h.offset || -10) : undefined,
+            right: h.position === Position.Right ? (h.offset || -10) : undefined,
+            ...h.style,
+          }}
         />
       ))}
-
     </div>
   );
 };

@@ -1,19 +1,4 @@
 // submit.js
-
-// export const SubmitButton = () => {
-
-//     const handeSubmit = () => {
-//         alert('Form submitted!');
-//     };
-//     return (
-//         <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-//             <button type="submit" onClick={handeSubmit}>Submit</button>
-//         </div>
-//     );
-// }
-
-
-// submit.js
 import { useStore } from './store';
 import { shallow } from 'zustand/shallow';
 import {toast , Toaster} from 'react-hot-toast';
