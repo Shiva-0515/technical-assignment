@@ -1,15 +1,16 @@
-
+// DemoPanel.js
 import { useStore } from "./store";
+import { DraggableNode } from "./draggableNode";
 
 export const DemoPanel = () => {
   const { addNode, getNodeID } = useStore();
 
   const demoNodeTypes = [
-    { type: "demo1", label: "Demo Node 1" },
-    { type: "demo2", label: "Demo Node 2" },
-    { type: "demo3", label: "Demo Node 3" },
-    { type: "demo4", label: "Demo Node 4" },
-    { type: "demo5", label: "Demo Node 5" },
+    { type: "demo1", label: "Demo Node 1", color: "#707173" },
+    { type: "demo2", label: "Demo Node 2", color: "#707173" },
+    { type: "demo3", label: "Demo Node 3", color: "#707173" },
+    { type: "demo4", label: "Demo Node 4", color: "#707173" },
+    { type: "demo5", label: "Demo Node 5", color: "#707173" },
   ];
 
   const createNode = (type) => {
@@ -24,25 +25,15 @@ export const DemoPanel = () => {
   };
 
   return (
-    <div style={{ display: "flex", gap: "8px", marginBottom: "10px" }}>
+    <div className="flex flex-cols gap-[10px] demo-panel"> {/* This is just a container */}
       {demoNodeTypes.map((node) => (
-        <button
+        <DraggableNode
           key={node.type}
-          onClick={() => createNode(node.type)}
-          style={{
-            padding: "6px 12px",
-            borderRadius: "3px",
-            backgroundColor: "#707173",
-            color: "#fff",
-            border: "1px solid #333",
-            cursor: "pointer",
-          }}
-        className="hover:shadow-xl transition-shadow duration-300"
-        >
-          {node.label}
-        </button>
+          type={node.type}
+          label={node.label}
+          color={node.color}
+        />
       ))}
     </div>
   );
 };
-

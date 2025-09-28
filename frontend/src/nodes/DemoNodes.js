@@ -6,7 +6,7 @@ const handles = [
   { type: "target", position: Position.Left },
   { type: "source", position: Position.Right },
   { type: "source", position: Position.Top },
-  { type: "source", position: Position.Bottom },
+  { type: "target", position: Position.Bottom },
 ];
 
 

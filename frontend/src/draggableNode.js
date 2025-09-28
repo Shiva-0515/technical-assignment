@@ -14,8 +14,8 @@ export const DraggableNode = ({ type, label , color }) => {
         onDragStart={(event) => onDragStart(event, type)}
         onDragEnd={(event) => (event.target.style.cursor = 'grab')}
         style={{ 
-          cursor: 'grab', 
-          minWidth: '80px', 
+          cursor: 'grab',
+          minWidth: '120px', 
           height: '40px',
           display: 'flex', 
           alignItems: 'center', 
